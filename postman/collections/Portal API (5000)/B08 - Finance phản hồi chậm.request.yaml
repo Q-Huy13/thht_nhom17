@@ -1,0 +1,5 @@
+$kind: http-request
+description: Giữ cả ba dịch vụ chạy. Tạm thêm ?delay=3 vào URL mà Portal gọi Finance trong portal.py rồi khởi động lại Portal. Kỳ vọng 200 partial, finance null sau khoảng 2 giây. Xóa tham số thử nghiệm và khởi động lại Portal sau khi thử.
+url: http://127.0.0.1:5000/api/portal/SV002
+method: GET
+order: 8000

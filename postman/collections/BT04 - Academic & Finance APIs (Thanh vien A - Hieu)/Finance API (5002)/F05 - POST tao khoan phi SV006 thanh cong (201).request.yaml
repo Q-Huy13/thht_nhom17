@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://127.0.0.1:5002/api/fees/SV006
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "term": "HK1-2026",
+      "amount": 9000000
+    }
+order: 5000

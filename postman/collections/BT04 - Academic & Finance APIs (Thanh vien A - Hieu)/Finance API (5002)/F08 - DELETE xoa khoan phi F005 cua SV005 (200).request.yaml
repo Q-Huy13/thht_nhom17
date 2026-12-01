@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://127.0.0.1:5002/api/fees/SV005/F005
+method: DELETE
+order: 8000

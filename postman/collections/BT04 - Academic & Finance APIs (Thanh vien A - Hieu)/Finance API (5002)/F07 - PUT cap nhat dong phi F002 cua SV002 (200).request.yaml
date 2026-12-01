@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://127.0.0.1:5002/api/fees/SV002/F002
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "paid": 12500000
+    }
+order: 7000

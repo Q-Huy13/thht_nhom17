@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://127.0.0.1:5002/api/fees/SV001?delay=3
+method: GET
+queryParams:
+  delay: "3"
+order: 9000

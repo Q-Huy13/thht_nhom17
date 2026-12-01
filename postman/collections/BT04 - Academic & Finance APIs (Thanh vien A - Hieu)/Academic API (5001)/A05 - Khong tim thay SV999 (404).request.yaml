@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://127.0.0.1:5001/api/students/SV999
+method: GET
+order: 5000

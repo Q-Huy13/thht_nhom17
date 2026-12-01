@@ -1,0 +1,5 @@
+$kind: http-request
+description: Dừng riêng Academic. Kỳ vọng 200 partial, student null. Bật lại Academic sau khi thử.
+url: http://127.0.0.1:5000/api/portal/SV002
+method: GET
+order: 6000

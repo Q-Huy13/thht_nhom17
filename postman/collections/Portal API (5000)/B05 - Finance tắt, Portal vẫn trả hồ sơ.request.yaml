@@ -1,0 +1,5 @@
+$kind: http-request
+description: Dừng riêng Finance. Kỳ vọng 200 partial, finance null. Bật lại Finance sau khi thử.
+url: http://127.0.0.1:5000/api/portal/SV002
+method: GET
+order: 5000

@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://127.0.0.1:5002/api/fees/SV006
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "amount": -1
+    }
+order: 6000

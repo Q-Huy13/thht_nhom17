@@ -1,0 +1,72 @@
+{
+  "info": {
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "name": "Portal API (5000)"
+  },
+  "item": [
+    {
+      "name": "B01 - Tra cứu SV002 thành công",
+      "request": {
+        "description": "Bật cả ba dịch vụ. Kỳ vọng 200, status ok.",
+        "url": "http://127.0.0.1:5000/api/portal/SV002",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "B02 - Mã sinh viên sai định dạng",
+      "request": {
+        "description": "Bật cả ba dịch vụ. Kỳ vọng 400 INVALID_ID.",
+        "url": "http://127.0.0.1:5000/api/portal/abc",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "B03 - Không tìm thấy sinh viên",
+      "request": {
+        "description": "Bật cả ba dịch vụ. Kỳ vọng 404 NOT_FOUND.",
+        "url": "http://127.0.0.1:5000/api/portal/SV999",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "B04 - Sinh viên chưa có khoản học phí",
+      "request": {
+        "description": "Bật cả ba dịch vụ. Kỳ vọng 200 partial, chưa có học phí.",
+        "url": "http://127.0.0.1:5000/api/portal/SV008",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "B05 - Finance tắt, Portal vẫn trả hồ sơ",
+      "request": {
+        "description": "Dừng riêng Finance. Kỳ vọng 200 partial, finance null. Bật lại Finance sau khi thử.",
+        "url": "http://127.0.0.1:5000/api/portal/SV002",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "B06 - Academic tắt, Portal vẫn trả học phí",
+      "request": {
+        "description": "Dừng riêng Academic. Kỳ vọng 200 partial, student null. Bật lại Academic sau khi thử.",
+        "url": "http://127.0.0.1:5000/api/portal/SV002",
+        "method": "GET"
+      }
+    },
+    {
+      "name": "B07-Cả hai API tắt",
+      "request": {
+        "description": "Dừng Academic và Finance, giữ Portal chạy. Kỳ vọng 503 ALL_DOWN. Bật lại cả hai API sau khi thử.",
+        "url": "http://127.0.0.1:5000/api/portal/SV002",
+        "method": "GET"
+      }
+    },
+    {
+      "request": {
+        "description": "Giữ cả ba dịch vụ chạy. Tạm thêm ?delay=3 vào URL mà Portal gọi Finance trong portal.py rồi khởi động lại Portal. Kỳ vọng 200 partial, finance null sau khoảng 2 giây. Xóa tham số thử nghiệm và khởi động lại Portal sau khi thử.",
+        "url": "http://127.0.0.1:5000/api/portal/SV002",
+        "method": "GET"
+      },
+      "name": "B08 - Finance phản hồi chậm"
+    }
+  ]
+}

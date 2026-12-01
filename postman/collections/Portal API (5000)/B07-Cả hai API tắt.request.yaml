@@ -1,0 +1,5 @@
+$kind: http-request
+description: Dừng Academic và Finance, giữ Portal chạy. Kỳ vọng 503 ALL_DOWN. Bật lại cả hai API sau khi thử.
+url: http://127.0.0.1:5000/api/portal/SV002
+method: GET
+order: 7000

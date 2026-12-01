@@ -1,0 +1,5 @@
+$kind: http-request
+description: Bật cả ba dịch vụ. Kỳ vọng 400 INVALID_ID.
+url: http://127.0.0.1:5000/api/portal/abc
+method: GET
+order: 2000

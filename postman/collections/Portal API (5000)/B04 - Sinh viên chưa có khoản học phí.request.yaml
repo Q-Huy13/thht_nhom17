@@ -1,0 +1,5 @@
+$kind: http-request
+description: Bật cả ba dịch vụ. Kỳ vọng 200 partial, chưa có học phí.
+url: http://127.0.0.1:5000/api/portal/SV008
+method: GET
+order: 4000

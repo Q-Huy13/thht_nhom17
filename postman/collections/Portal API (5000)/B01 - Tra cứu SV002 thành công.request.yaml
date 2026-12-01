@@ -1,0 +1,5 @@
+$kind: http-request
+description: Bật cả ba dịch vụ. Kỳ vọng 200, status ok.
+url: http://127.0.0.1:5000/api/portal/SV002
+method: GET
+order: 1000

@@ -1,0 +1,5 @@
+$kind: http-request
+description: Bật cả ba dịch vụ. Kỳ vọng 404 NOT_FOUND.
+url: http://127.0.0.1:5000/api/portal/SV999
+method: GET
+order: 3000

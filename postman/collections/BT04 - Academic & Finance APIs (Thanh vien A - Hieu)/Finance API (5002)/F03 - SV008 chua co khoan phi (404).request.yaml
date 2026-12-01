@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://127.0.0.1:5002/api/fees/SV008
+method: GET
+order: 3000

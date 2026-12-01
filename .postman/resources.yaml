@@ -1,0 +1,14 @@
+# Use this workspace to collaborate
+workspace:
+  id: 84780191-8aab-4392-87ab-5a9e44a06997
+
+localResources:
+  specs:
+    - ../openapi.yaml
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/BT04 - Academic & Finance APIs (Thanh vien A - Hieu): 4282e5fd-69e4-4965-b774-ad54c378fa09
+    ../postman/collections/Portal API (5000): ca9601e7-d93e-4c5c-bade-5eb081730ada
