@@ -1,82 +1,112 @@
-# Ma trận kiểm thử tích hợp -- Chủ đề 04
+# Ma trận kiểm thử tích hợp – Chủ đề 04
 
-**Dự án:** Tích hợp ứng dụng thông qua REST API và Portal  
-**File kiểm thử:** `test_demo.py`  
-**Nhánh:** `feature/khanh`  
-**Commit:** `6803a1c` -- `test: improve integration test coverage`  
-**Kết quả chạy gần nhất:** 10/10 test đạt  
-**Lưu ý:** Ma trận này ghi nhận đúng kết quả đã chạy trong terminal ngày 05/12/2026. Các test timeout và kiểm thử biên chưa được xác nhận, vì vậy không đánh dấu PASS.
+**Dự án:** Tích hợp ứng dụng thông qua REST API và Portal
+**File kiểm thử:** `test_demo.py`
+**Nhánh:** `feature/khanh`
+**Kết quả chạy gần nhất:** 16/16 lượt kiểm tra đạt
+**Log đối chiếu (bản đọc được):** `evidence/test_run_16_checks_readable.txt`
+**Ngày xác nhận chạy lại 16/16:** 07/12/2026
+
+**Lưu ý:** Ma trận ghi nhận kết quả thực tế của 16 lượt kiểm tra. TC11 sử dụng mô phỏng ngoại lệ `requests.Timeout` tại lời gọi HTTP tới Finance để kiểm tra cơ chế xử lý lỗi của Portal; không phải phép đo thời gian timeout thực tế.
 
 ## 1. Ma trận kiểm thử
 
-| Mã TC | Mục tiêu kiểm thử | Đầu vào / thao tác | Kết quả mong đợi | Kết quả thực tế đã ghi nhận | Đánh giá |
+| Mã TC | Mục tiêu kiểm thử | Đầu vào / thao tác | Kết quả mong đợi | Kết quả thực tế | Đánh giá |
 |---|---|---|---|---|---|
-| TC01 | Tra cứu sinh viên có dữ liệu học phí | GET `/api/portal/SV002` | HTTP 200, `status = ok` | HTTP 200, trạng thái `ok` | PASS |
+| TC01 | Tra cứu sinh viên có dữ liệu học phí | GET `/api/portal/SV002` | HTTP 200, `status=ok` | HTTP 200, `status=ok` | PASS |
 | TC02 | Tra cứu mã sinh viên không tồn tại | GET `/api/portal/SV999` | HTTP 404 | HTTP 404 | PASS |
 | TC03 | Kiểm tra mã sinh viên sai định dạng | GET `/api/portal/abc` | HTTP 400 | HTTP 400 | PASS |
-| TC04 | Sinh viên tồn tại nhưng chưa có khoản học phí | GET `/api/portal/SV008` | HTTP 200, `status = partial` | HTTP 200, trạng thái `partial` | PASS |
+| TC04 | Sinh viên tồn tại nhưng chưa có khoản học phí | GET `/api/portal/SV008` | HTTP 200, `status=partial` | HTTP 200, `status=partial` | PASS |
 | TC05 | Tạo khoản học phí hợp lệ | POST `/api/fees/SV006`, JSON `{"term":"HK1-2026","amount":9000000}` | HTTP 201 | HTTP 201 | PASS |
 | TC06 | Từ chối dữ liệu tạo học phí không hợp lệ | POST `/api/fees/SV006`, JSON `{"amount":-1}` | HTTP 400 | HTTP 400 | PASS |
-| TC07 | Kiểm tra Portal khi Finance dừng, Academic còn hoạt động | Dừng Finance; GET `/api/portal/SV001` | HTTP 200, `status = partial`, vẫn có `student` | HTTP 200, trạng thái `partial`, có thông tin sinh viên | PASS |
-| TC08 | Kiểm tra Portal khi cả Academic và Finance đều dừng | Dừng cả hai; GET `/api/portal/SV001` | HTTP 503 | HTTP 503 | PASS |
-| TC09 | Kiểm tra Portal khi Academic dừng, Finance hoạt động | Khởi động lại Finance, giữ Academic dừng; GET `/api/portal/SV001` | HTTP 200, `status = partial`, `student = null`, `finance` có dữ liệu | HTTP 200, trạng thái `partial`, có dữ liệu Finance | PASS |
-| TC10 | Kiểm tra dữ liệu học phí sau khi tạo | POST `/api/fees/SV010` với `{"term":"HK2-2026","amount":7500000}`, sau đó GET `/api/fees/SV010` | POST HTTP 201; GET HTTP 200 và tìm thấy khoản phí vừa tạo | POST HTTP 201; GET HTTP 200; tìm thấy đúng kỳ và số tiền | PASS |
+| TC07 | Finance dừng, Academic còn hoạt động | Dừng Finance; GET `/api/portal/SV001` | HTTP 200, `partial`, vẫn có `student` | HTTP 200, `partial`, còn thông tin sinh viên | PASS |
+| TC08 | Cả Academic và Finance đều dừng | Dừng cả hai; GET `/api/portal/SV001` | HTTP 503 | HTTP 503 | PASS |
+| TC09 | Academic dừng, Finance hoạt động | Khởi động Finance, giữ Academic dừng; GET `/api/portal/SV001` | HTTP 200, `partial`, `student=null`, Finance có dữ liệu | HTTP 200, `partial`, còn dữ liệu Finance | PASS |
+| TC10 | Xác nhận học phí sau khi tạo | POST `/api/fees/SV010`, sau đó GET `/api/fees/SV010` | POST 201; GET 200 và tìm thấy khoản phí vừa tạo | POST 201; GET 200; tìm thấy đúng kỳ và số tiền | PASS |
+| TC11 | Kiểm tra Portal khi Finance phát sinh Timeout | Mô phỏng `requests.Timeout` tại lời gọi tới Finance; gọi GET `/api/portal/SV002` bằng Flask test client | Portal xử lý ngoại lệ, trả HTTP 200, `partial`; vẫn có `student`, `finance=null` và cảnh báo Finance | HTTP 200, `partial`, còn thông tin sinh viên, Finance null, có cảnh báo | PASS |
+| TC12a | Mã đúng định dạng nhưng không tồn tại | GET `/api/portal/SV000` | HTTP 404 | HTTP 404 | PASS |
+| TC12b | Mã thiếu chữ số | GET `/api/portal/SV1` | HTTP 400 | HTTP 400 | PASS |
+| TC12c | Mã sử dụng chữ thường | GET `/api/portal/sv001` | HTTP 400 | HTTP 400 | PASS |
+| TC12d | Mã chứa ký tự đặc biệt | GET `/api/portal/SV@01` | HTTP 400 | HTTP 400 | PASS |
+| TC12e | Không có mã sinh viên trên URL | GET `/api/portal/` | HTTP 404 | HTTP 404 | PASS |
 
 ## 2. Tổng hợp kết quả
 
-- Tổng số test đã chạy: **10**
-- Số test đạt: **10**
-- Số test không đạt: **0**
-- Tỷ lệ đạt: **100%**
+| Chỉ tiêu | Kết quả |
+|---|---:|
+| Tổng số lượt kiểm tra | 16 |
+| Số lượt đạt | 16 |
+| Số lượt không đạt | 0 |
+| Tỷ lệ đạt | 100% |
 
-## 3. Môi trường và cách chạy
+**Kết luận:** Toàn bộ 16 lượt kiểm tra trong lần chạy gần nhất đều đạt kết quả mong đợi. Bộ kiểm thử bao gồm các trường hợp tra cứu dữ liệu, tạo học phí, xử lý lỗi dịch vụ phụ thuộc, mô phỏng Timeout và kiểm tra biên mã sinh viên.
 
-Chạy tại thư mục gốc của dự án bằng lệnh:
+## 3. Môi trường và phạm vi kiểm thử
 
-```powershell
-python .\test_demo.py
-```
+- Ngôn ngữ: Python.
+- Framework API: Flask.
+- Thư viện gọi HTTP: Requests.
+- Dịch vụ Academic API: `http://127.0.0.1:5001`.
+- Dịch vụ Finance API: `http://127.0.0.1:5002`.
+- Dịch vụ Portal: `http://127.0.0.1:5000`.
+- File kiểm thử tích hợp: `test_demo.py`.
 
-Các dịch vụ được script khởi động tự động:
+Phạm vi kiểm thử tập trung vào luồng tích hợp giữa Portal và hai dịch vụ Academic, Finance; các phản hồi HTTP; xử lý dữ liệu thiếu; và xử lý khi dịch vụ phụ thuộc không sẵn sàng.
 
-- Academic API: `http://127.0.0.1:5001`
-- Finance API: `http://127.0.0.1:5002`
-- Portal: `http://127.0.0.1:5000`
+**Giới hạn của TC11:** Kiểm thử thay thế lời gọi `requests.get` tới Finance bằng ngoại lệ `requests.Timeout`. Vì vậy, TC11 xác nhận nhánh xử lý ngoại lệ của Portal, không xác nhận thời gian chờ thực tế của một kết nối mạng.
 
-Thư viện sử dụng: Flask và Requests.
+**Giới hạn dữ liệu:** TC05 và TC10 tạo dữ liệu trong bộ nhớ của Finance API. Các kết quả này không chứng minh dữ liệu được lưu bền vững sau khi khởi động lại dịch vụ.
 
-## 4. Các kiểm thử còn cần bổ sung
+## 4. Danh sách minh chứng
 
-| Mã dự kiến | Nội dung | Điều kiện trước khi thực hiện | Trạng thái |
-|---|---|---|---|
-| TC11 | Finance phản hồi chậm hơn thời gian timeout của Portal | Thành viên phụ trách Finance bổ sung cơ chế `?delay=` hoặc cách mô phỏng độ trễ đã thống nhất | CHƯA THỰC HIỆN |
-| TC12+ | Kiểm thử biên mã sinh viên như `SV000`, `SV1`, `sv001` và ký tự đặc biệt | Thống nhất quy tắc đầu vào và kết quả mong đợi với nhóm | CHƯA THỰC HIỆN |
+Các file dưới đây đã được kiểm tra là tồn tại trong thư mục `evidence/`:
 
-**Quan trọng:** TC11 và TC12+ là các kiểm thử mở rộng đang đề xuất, không nằm trong kết quả 10/10 đã chạy. Không ghi chúng là đã hoàn thành.
+| STT | Tên file | Nội dung minh chứng |
+|---|---|---|
+| 1 | `01_test_all_10_pass.png` | Ảnh kết quả lần chạy cũ 10/10 |
+| 2 | `02_tc07_finance_down.png` | TC07 – Finance dừng |
+| 3 | `03_tc08_both_services_down.png` | TC08 – cả hai dịch vụ dừng |
+| 4 | `04_tc09_academic_down.png` | TC09 – Academic dừng |
+| 5 | `05_tc10_post_get.png` | TC10 – POST rồi GET |
+| 6 | `06_test_all_16_pass.png` | Kết quả tổng thể 16/16 |
+| 7 | `07_tc11_timeout_simulation.png` | TC11 – mô phỏng Finance Timeout |
+| 8 | `08_git_status.png` | Trạng thái Git tại thời điểm chụp |
+| 9 | `test_run_10_cases.txt` | Log lần chạy cũ |
+| 10 | `test_run_12_cases.txt` | Log cũ, giữ lại để đối chiếu |
+| 11 | `test_run_16_checks_readable.txt` | Bản đọc được khôi phục từ log 16 lượt |
+| 12 | `tc11_timeout_evidence.txt` | Tóm tắt minh chứng TC11, ghi rõ mô phỏng |
+| 13 | `test_run_16_checks_20261207_readable.txt` | Log UTF-8 doc duoc, ket qua moi nhat 16/16 |
 
-## 5. Minh chứng đã có và cần bổ sung
+**Luu y:** `test_run_16_checks_20261207_readable.txt` la log UTF-8 doc duoc cua lan chay moi nhat ngay 07/12/2026. `test_run_16_checks_20261207.txt` la ban ghi tho tu PowerShell, co the loi hien thi tieng Viet. Cac log cu duoc giu lai de doi chieu.
 
-Các minh chứng hiện có trong thư mục `evidence/`:
+**Lưu ý về ảnh Git:** `08_git_status.png` chỉ phản ánh trạng thái Git tại thời điểm chụp, không phải trạng thái cuối cùng sau các chỉnh sửa tài liệu.
 
-1. `01_test_all_10_pass.png` -- ảnh kết quả chạy 10/10 test đạt.
-2. `02_tc07_finance_down.png` -- ảnh minh chứng TC07: Finance dừng, Academic còn hoạt động.
-3. `03_tc08_both_services_down.png` -- ảnh minh chứng TC08: cả hai dịch vụ dừng.
-4. `04_tc09_academic_down.png` -- ảnh minh chứng TC09: Academic dừng, Finance hoạt động.
-5. `05_tc10_post_get.png` -- ảnh minh chứng TC10: POST tạo khoản phí và GET đọc lại dữ liệu.
-6. `test_run_10_cases.txt` -- file ghi lại kết quả chạy kiểm thử.
+TC11 là mô phỏng ngoại lệ `requests.Timeout`, không phải phép đo thời gian timeout thực tế.
 
-Các minh chứng chưa thấy trong danh sách file đã kiểm tra:
+## 5. Phạm vi công việc thành viên C
 
-- Ảnh `git status` sau khi hoàn tất tài liệu.
-- Ảnh Postman hoặc log tương ứng với các API và tình huống lỗi do thành viên A/B cung cấp.
-- Ảnh hoặc bản ghi riêng cho TC11 sau khi cơ chế mô phỏng độ trễ được triển khai và test thực tế.
+- Xây dựng và mở rộng bộ kiểm thử tích hợp trong `test_demo.py`.
+- Kiểm tra các tình huống thành công, dữ liệu không hợp lệ và dịch vụ phụ thuộc bị dừng.
+- Bổ sung kiểm thử mô phỏng Timeout và các trường hợp biên mã sinh viên.
+- Tổng hợp kết quả vào ma trận kiểm thử.
+- Lưu log và tổ chức minh chứng kiểm thử trong thư mục `evidence/`.
 
-Log Portal có thể được dùng làm minh chứng bổ sung nếu nhóm thống nhất; file log cục bộ không tự động được tính là minh chứng đã bàn giao.
+Các thay đổi đối với `academic_api.py`, `finance_api.py` và `portal.py` thuộc phạm vi phụ trách của các thành viên tương ứng; không tự ý thay đổi trong phần việc kiểm thử của thành viên C.
 
-Không dùng ảnh minh họa thay cho kết quả chạy thật. Mỗi minh chứng nên có tên gắn với mã test.
+## 6. Kiểm thử HTTP Finance Timeout (TC13)
 
-## 6. Ghi chú về phạm vi kiểm thử
+| Mục | Nội dung |
+|---|---|
+| Mã kiểm thử | TC13 |
+| Mục tiêu | Kiểm tra Portal khi Finance phản hồi chậm vượt thời gian chờ |
+| Finance | Dịch vụ giả lập chậm 3 giây |
+| Cấu hình Portal | `TIMEOUT = 2` giây |
+| Request | `GET /api/portal/SV002` |
+| Kết quả HTTP | `200 OK` |
+| Kết quả nghiệp vụ | `status = partial`, có dữ liệu sinh viên, `finance = null`, có cảnh báo Finance |
+| Ảnh minh chứng | `evidence/09_tc13_finance_http_timeout.png` |
+| Ghi chú | `evidence/tc13_finance_http_timeout.txt` |
 
-- TC05 và TC10 tạo dữ liệu trong bộ nhớ của Finance API. Dữ liệu này chỉ tồn tại trong phiên chạy dịch vụ và không chứng minh dữ liệu được lưu bền vững sau khi khởi động lại.
-- TC07--TC09 kiểm tra khả năng Portal phản hồi khi một hoặc cả hai dịch vụ phụ thuộc không sẵn sàng.
-- Kết quả 10/10 chỉ xác nhận các tình huống được mô tả trong ma trận đã chạy đạt; không đồng nghĩa toàn bộ hệ thống đã được kiểm thử mọi trường hợp.
+**Kết luận:** TC13 xác nhận Portal vẫn trả được dữ liệu sinh viên khi Finance giả lập không phản hồi trong thời gian chờ.
+
+**Lưu ý phạm vi:** TC13 là kiểm thử HTTP riêng với Finance giả lập, không thuộc 16 lượt kiểm thử tự động. TC11 vẫn là kiểm thử mô phỏng ngoại lệ `requests.Timeout`.

@@ -1,0 +1,12 @@
+﻿TC13 - KIEM THU FINANCE HTTP TIMEOUT
+
+- Finance API: dich vu gia lap, cho 3 giay truoc khi tra loi.
+- Portal TIMEOUT: 2 giay.
+- Request: GET /api/portal/SV002
+- Ket qua Postman: HTTP 200 OK.
+- status: partial.
+- student: co du lieu SV002.
+- finance: null.
+- warnings: Finance khong phan hoi.
+- Ket luan: Portal van tra duoc thong tin sinh vien khi Finance timeout.
+- Luu y: Day la kiem thu voi Finance gia lap, khong phai Finance API that.

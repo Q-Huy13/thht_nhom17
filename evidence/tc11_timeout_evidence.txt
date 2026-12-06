@@ -1,0 +1,17 @@
+﻿MINH CHUNG KIEM THU TC11
+FINANCE TIMEOUT SIMULATION
+========================================
+Ket qua kiem thu: PASS
+HTTP status: 200
+Portal status: partial
+Finance data: None
+Student ID: SV002
+Student information: Van duoc tra ve
+Finance warning: Khong lay duoc hoc phi
+
+Cac dieu kien tren duoc doi chieu tu dong
+PASS - TC11 trong log kiem thu goc.
+
+Ghi chu: Timeout duoc mo phong bang mock,
+khong phai phep do timeout thuc te.
+========================================

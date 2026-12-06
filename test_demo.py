@@ -92,6 +92,71 @@ try:
     check("TC10 POST rồi GET xác nhận học phí",
           r_post.status_code == 201 and r_get.status_code == 200 and exists)
 
+
+
+
+    # TC11: Finance timeout -> Portal xử lý lỗi và trả partial.
+    import portal as portal_module
+    from unittest.mock import patch
+    import requests as requests_lib
+
+    original_get = portal_module.requests.get
+
+    def simulate_finance_timeout(url, *args, **kwargs):
+        if "127.0.0.1:5002" in url:
+            raise requests_lib.Timeout("Simulated Finance timeout")
+        return original_get(url, *args, **kwargs)
+
+    try:
+        with patch.object(
+            portal_module.requests,
+            "get",
+            side_effect=simulate_finance_timeout
+        ):
+            with portal_module.app.test_client() as client:
+                response = client.get("/api/portal/SV002")
+
+        data = response.get_json() or {}
+
+        check(
+            "TC11 Finance timeout -> Portal trả partial",
+            response.status_code == 200
+            and data.get("status") == "partial"
+            and data.get("student") is not None
+            and data.get("finance") is None
+            and any("Finance" in warning
+                    for warning in data.get("warnings", [])),
+            f"HTTP={response.status_code}; response={data}"
+        )
+    except Exception as e:
+        check(
+            "TC11 Finance timeout -> Portal trả partial",
+            False,
+            f"Lỗi kiểm thử: {e}"
+        )
+
+
+    # TC12: Kiểm tra các mã sinh viên biên.
+    boundary_cases = [
+        ("SV000", 404, "Đúng định dạng nhưng không tồn tại"),
+        ("SV1", 400, "Thiếu chữ số"),
+        ("sv001", 400, "Chữ thường"),
+        ("SV@01", 400, "Có ký tự đặc biệt"),
+        ("", 404, "Không có mã sinh viên trên URL"),
+    ]
+
+    for sid, expected_status, description in boundary_cases:
+        url = P + sid if sid else "http://127.0.0.1:5000/api/portal/"
+        response = requests.get(url, timeout=5)
+
+        check(
+            f"TC12 {description}",
+            response.status_code == expected_status,
+            f"ID={sid!r}; mong đợi={expected_status}; "
+            f"thực tế={response.status_code}"
+        )
+
+
     # Dừng Finance để kiểm tra khả năng xử lý lỗi của Portal
     procs["finance_api"].terminate()
     procs["finance_api"].wait(timeout=5)
