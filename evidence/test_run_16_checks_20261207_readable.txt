@@ -1,0 +1,105 @@
+ * Serving Flask app 'academic_api'
+
+ * Debug mode: off
+
+ * Serving Flask app 'finance_api'
+
+ * Debug mode: off
+
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+
+ * Running on http://127.0.0.1:5001
+
+Press CTRL+C to quit
+
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+
+ * Running on http://127.0.0.1:5002
+
+Press CTRL+C to quit
+
+127.0.0.1 - - [07/Dec/2026 01:07:08] "GET /health HTTP/1.1" 200 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:08] "GET /health HTTP/1.1" 200 -
+
+ * Serving Flask app 'portal'
+
+ * Debug mode: off
+
+127.0.0.1 - - [07/Dec/2026 01:07:08] "GET /api/students/SV002 HTTP/1.1" 200 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:08] "GET /api/fees/SV002 HTTP/1.1" 200 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:08] "GET /api/students/SV999 HTTP/1.1" 404 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:08] "GET /api/fees/SV999 HTTP/1.1" 404 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:08] "GET /api/students/SV008 HTTP/1.1" 200 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:08] "GET /api/fees/SV008 HTTP/1.1" 404 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:08] "POST /api/fees/SV006 HTTP/1.1" 201 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:08] "POST /api/fees/SV006 HTTP/1.1" 400 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:08] "POST /api/fees/SV010 HTTP/1.1" 201 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:08] "GET /api/fees/SV010 HTTP/1.1" 200 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:09] "GET /api/students/SV002 HTTP/1.1" 200 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:09] "GET /api/students/SV000 HTTP/1.1" 404 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:09] "GET /api/fees/SV000 HTTP/1.1" 404 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:09] "GET /api/students/SV001 HTTP/1.1" 200 -
+
+ * Serving Flask app 'finance_api'
+
+ * Debug mode: off
+
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+
+ * Running on http://127.0.0.1:5002
+
+Press CTRL+C to quit
+
+127.0.0.1 - - [07/Dec/2026 01:07:17] "GET /health HTTP/1.1" 200 -
+
+127.0.0.1 - - [07/Dec/2026 01:07:19] "GET /api/fees/SV001 HTTP/1.1" 200 -
+
+PASS - TC01 Thành công (200, status ok) {"finance":{"balance":7500000,"fees":[{"amount":12500000,"fee_id":"F002","paid":
+
+PASS - TC02 Không tìm thấy (404)
+
+PASS - TC03 Mã không hợp lệ (400)
+
+PASS - TC04 Có SV nhưng chưa có phí (partial)
+
+PASS - TC05 POST tạo phí (201)
+
+PASS - TC06 POST body sai (400)
+
+PASS - TC10 POST rồi GET xác nhận học phí
+
+PASS - TC11 Finance timeout -> Portal trả partial HTTP=200; response={'finance': None, 'status': 'partial', 'student': {'email': 'sv002@student.edu.vn', 'full_name': 'Trần Thị Bình', 'gpa': 3.5, 'major': 'Hệ thống thông tin', 'student_id': 'SV002'}, 'warnings': ['Không lấy được học phí (Finance)']}
+
+PASS - TC12 Đúng định dạng nhưng không tồn tại ID='SV000'; mong đợi=404; thực tế=404
+
+PASS - TC12 Thiếu chữ số ID='SV1'; mong đợi=400; thực tế=400
+
+PASS - TC12 Chữ thường ID='sv001'; mong đợi=400; thực tế=400
+
+PASS - TC12 Có ký tự đặc biệt ID='SV@01'; mong đợi=400; thực tế=400
+
+PASS - TC12 Không có mã sinh viên trên URL ID=''; mong đợi=404; thực tế=404
+
+PASS - TC07 Finance sập -> partial, vẫn có thông tin SV
+
+PASS - TC08 Cả hai sập (503)
+
+PASS - TC09 Academic sập -> partial, vẫn có học phí
+
+
+
+16/16 test đạt
